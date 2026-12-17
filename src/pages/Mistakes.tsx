@@ -1,13 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Session } from "../components/Session";
 import { getQuestion } from "../data/questions";
 import type { Question } from "../types";
+import { clearMemory, useMemory } from "../lib/memory";
 import { useProgress } from "../progress";
 
 export function MistakesPage() {
   const { progress } = useProgress();
-  const [queue, setQueue] = useState<Question[] | null>(null);
+  const [queueIds, setQueueIds] = useMemory<string[] | null>("mistakes-queue", null);
+  const queue = useMemo(
+    () =>
+      (queueIds ?? [])
+        .map((id) => getQuestion(id))
+        .filter((question): question is Question => Boolean(question)),
+    [queueIds]
+  );
   useEffect(() => {
     document.title = "Mistakes · Management ACS104";
   }, []);
@@ -24,7 +32,7 @@ export function MistakesPage() {
           {waiting > 0 ? ` ${waiting} waiting right now.` : ""}
         </p>
       </header>
-      {queue === null ? (
+      {queueIds === null ? (
         <div className="card empty">
           {waiting === 0 ? (
             <p>
@@ -37,13 +45,7 @@ export function MistakesPage() {
               <button
                 type="button"
                 className="btn primary"
-                onClick={() =>
-                  setQueue(
-                    progress.mistakeIds
-                      .map((id) => getQuestion(id))
-                      .filter((question): question is Question => Boolean(question))
-                  )
-                }
+                onClick={() => setQueueIds(progress.mistakeIds)}
               >
                 Review {waiting}
               </button>
@@ -51,7 +53,21 @@ export function MistakesPage() {
           )}
         </div>
       ) : (
-        <Session questions={queue} empty={<p>Those mistakes are no longer in the bank.</p>} />
+        <>
+          <div className="actions">
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setQueueIds(null);
+                clearMemory("mistakes");
+              }}
+            >
+              Back to the list
+            </button>
+          </div>
+          <Session questions={queue} memoryKey="mistakes" empty={<p>Those mistakes are no longer in the bank.</p>} />
+        </>
       )}
     </div>
   );

@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { GLOSSARY, termSlug } from "../data/glossary";
 import { topicLabel } from "../data/topics";
+import { useMemory } from "../lib/memory";
 
 export function GlossaryPage() {
   const [params] = useSearchParams();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useMemory("glossary-search", "");
   const focus = params.get("term");
   useEffect(() => {
     document.title = "Glossary · Management ACS104";

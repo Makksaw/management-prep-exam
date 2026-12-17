@@ -3,9 +3,34 @@ import type { Question } from "../types";
 import type { AnswerValue } from "../types";
 import { isAnswered } from "../lib/answers";
 import { gradeAnswer } from "../lib/checker";
+import { loadMemory, saveMemory } from "../lib/memory";
 import { topicLabel } from "../data/topics";
 import { useProgress } from "../progress";
 import { QuestionView } from "./QuestionView";
+
+type Snap = {
+  ids: string[];
+  index: number;
+  value: AnswerValue;
+  revealed: boolean;
+  earned: number;
+  max: number;
+  done: boolean;
+  recorded: boolean;
+};
+
+function blank(ids: string[]): Snap {
+  return { ids, index: 0, value: {}, revealed: false, earned: 0, max: 0, done: false, recorded: false };
+}
+
+function samePaper(saved: Snap | null, ids: string[]): saved is Snap {
+  return (
+    !!saved &&
+    Array.isArray(saved.ids) &&
+    saved.ids.length === ids.length &&
+    saved.ids.every((id, index) => id === ids[index])
+  );
+}
 
 function formatPoints(value: number): string {
   const rounded = Math.round(value * 100) / 100;
@@ -15,92 +40,111 @@ function formatPoints(value: number): string {
 export function Session({
   questions,
   empty,
+  memoryKey,
 }: {
   questions: Question[];
   empty: ReactNode;
+  memoryKey: string;
 }) {
   const { record } = useProgress();
-  const [index, setIndex] = useState(0);
-  const [value, setValue] = useState<AnswerValue>({});
-  const [revealed, setRevealed] = useState(false);
-  const [earned, setEarned] = useState(0);
-  const [max, setMax] = useState(0);
-  const [done, setDone] = useState(false);
-  const recorded = useRef(false);
+  const ids = questions.map((question) => question.id);
+  const signature = ids.join("\u0001");
+  const [snap, setSnap] = useState<Snap>(() => {
+    const saved = loadMemory<Snap>(memoryKey);
+    return samePaper(saved, ids) ? saved : blank(ids);
+  });
+  const slotRef = useRef(`${memoryKey}\u0000${signature}`);
 
   useEffect(() => {
-    setIndex(0);
-    setValue({});
-    setRevealed(false);
-    setEarned(0);
-    setMax(0);
-    setDone(false);
-    recorded.current = false;
-  }, [questions]);
+    if (!signature) return;
+    const slot = `${memoryKey}\u0000${signature}`;
+    const idList = signature.split("\u0001");
+    if (slotRef.current !== slot) {
+      slotRef.current = slot;
+      const saved = loadMemory<Snap>(memoryKey);
+      setSnap(samePaper(saved, idList) ? saved : blank(idList));
+      return;
+    }
+    saveMemory(memoryKey, snap);
+  }, [signature, snap, memoryKey]);
 
   if (questions.length === 0) return <div className="card empty">{empty}</div>;
-  if (done) {
+  if (snap.done) {
     return (
       <section className="card score-card">
         <p className="kicker">Session</p>
         <h2>
-          {formatPoints(earned)} / {formatPoints(max)}
+          {formatPoints(snap.earned)} / {formatPoints(snap.max)}
         </h2>
         <p>Wrong answers stay in Mistakes until you get them right twice in a row.</p>
       </section>
     );
   }
 
-  const question = questions[index];
-
-  function commit() {
-    if (recorded.current) return;
-    recorded.current = true;
-    const grade = gradeAnswer(question, value);
-    record(question.id, grade.fraction);
-    setEarned((current) => current + question.points * grade.fraction);
-    setMax((current) => current + question.points);
-  }
+  const question = questions[Math.min(snap.index, questions.length - 1)];
 
   function show() {
-    setRevealed(true);
-    if (question.type !== "open") commit();
+    if (question.type !== "open" && !snap.recorded) {
+      const grade = gradeAnswer(question, snap.value);
+      record(question.id, grade.fraction);
+      setSnap((current) => ({
+        ...current,
+        revealed: true,
+        recorded: true,
+        earned: current.earned + question.points * grade.fraction,
+        max: current.max + question.points,
+      }));
+      return;
+    }
+    setSnap((current) => ({ ...current, revealed: true }));
   }
 
   function next() {
-    if (question.type === "open") commit();
-    if (index + 1 >= questions.length) {
-      setDone(true);
+    let earned = snap.earned;
+    let max = snap.max;
+    if (question.type === "open" && !snap.recorded) {
+      const grade = gradeAnswer(question, snap.value);
+      record(question.id, grade.fraction);
+      earned += question.points * grade.fraction;
+      max += question.points;
+    }
+    if (snap.index + 1 >= questions.length) {
+      setSnap((current) => ({ ...current, done: true, recorded: true, earned, max }));
       return;
     }
-    setIndex((current) => current + 1);
-    setValue({});
-    setRevealed(false);
-    recorded.current = false;
+    setSnap((current) => ({
+      ...current,
+      index: current.index + 1,
+      value: {},
+      revealed: false,
+      recorded: false,
+      earned,
+      max,
+    }));
   }
 
   return (
     <section>
       <p className="kicker">
-        Question {index + 1} of {questions.length}
+        Question {Math.min(snap.index, questions.length - 1) + 1} of {questions.length}
       </p>
       <QuestionView
         question={question}
-        value={value}
-        onChange={setValue}
-        revealed={revealed}
+        value={snap.value}
+        onChange={(value) => setSnap((current) => ({ ...current, value }))}
+        revealed={snap.revealed}
         showStatus
         indexLabel={topicLabel(question.topic)}
       />
       <div className="actions">
-        {!revealed && (
-          <button type="button" className="btn primary" disabled={!isAnswered(question, value)} onClick={show}>
+        {!snap.revealed && (
+          <button type="button" className="btn primary" disabled={!isAnswered(question, snap.value)} onClick={show}>
             {question.type === "open" ? "Show model answer" : "Check answer"}
           </button>
         )}
-        {revealed && (
+        {snap.revealed && (
           <button type="button" className="btn primary" onClick={next}>
-            {index + 1 === questions.length ? "Finish" : "Next"}
+            {snap.index + 1 >= questions.length ? "Finish" : "Next"}
           </button>
         )}
       </div>

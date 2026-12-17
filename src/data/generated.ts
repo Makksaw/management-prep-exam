@@ -55,7 +55,7 @@ export const generatedQuestions: Question[] = [
       "The National Bank of Belgium.",
     ],
     correct: [1],
-    explanation: "The slides put appointment of management, including the CEO, with the board. Shareholders appoint the directors, not the CEO directly.",
+    explanation: "Appointment of management, including the CEO, sits with the board. Shareholders appoint the directors, not the CEO directly.",
     theoryLink: "/docs/governance",
   }),
   q({
@@ -95,7 +95,7 @@ export const generatedQuestions: Question[] = [
     prompt: "A sole proprietorship is a separate legal person, so the owner is not personally liable for the business debts.",
     options: ["True", "False"],
     correct: [1],
-    explanation: "False. On the slides a sole proprietor is personally liable. A BV or NV is the form that separates the company from the owners.",
+    explanation: "False. A sole proprietor is personally liable. A BV or NV is the form that separates the company from the owners.",
     theoryLink: "/docs/company",
   }),
   q({
@@ -103,11 +103,11 @@ export const generatedQuestions: Question[] = [
     topic: "company",
     type: "single",
     confidence: "medium",
-    prompt: "On the company-types slide, which equity requirement is shown for an NV?",
+    prompt: "Which equity requirement is shown for an NV?",
     options: ["No fixed amount, only “sufficient funds”.", "€61,500.", "€1.", "€500,000."],
     correct: [1],
-    explanation: "The slide prints €61,500 for an NV, and “sufficient funds” rather than a fixed minimum for a BV.",
-    note: "This number is taken from the course slide. Confirm with the teacher if the exam expects the current legal figure.",
+    explanation: "An NV is shown at €61,500, and a BV with “sufficient funds” rather than a fixed minimum.",
+    note: "Confirm with the teacher if the exam expects the current legal figure.",
     theoryLink: "/docs/company",
   }),
   q({
@@ -270,7 +270,7 @@ export const generatedQuestions: Question[] = [
       "The annual accounts have been filed.",
     ],
     correct: [1],
-    explanation: "Debit = credit is an arithmetic check. It does not prove the story of the entry is right. The slides ask this explicitly.",
+    explanation: "Debit = credit is an arithmetic check. It does not prove the story of the entry is right.",
     theoryLink: "/docs/accounting-flow",
   }),
   q({
@@ -326,7 +326,7 @@ export const generatedQuestions: Question[] = [
       "Operating result cannot be compared when the loans differ.",
     ],
     correct: [1],
-    explanation: "The slides say: compare operating result when you want the core activity. Financing sits in the financial result.",
+    explanation: "Compare operating result when you want the core activity. Financing sits in the financial result.",
     theoryLink: "/docs/income-statement",
   }),
   q({
@@ -470,7 +470,7 @@ export const generatedQuestions: Question[] = [
       "Depreciation increases the loan each year.",
     ],
     correct: [0],
-    explanation: "The slides ask this directly. Depreciation does not repay anyone. A loan instalment does not by itself depreciate the asset.",
+    explanation: "Depreciation does not repay anyone. A loan instalment does not by itself depreciate the asset.",
     theoryLink: "/docs/depreciation",
   }),
   q({
@@ -499,7 +499,7 @@ export const generatedQuestions: Question[] = [
         { id: "tax", label: "Corporate income tax", answer: taxClass, decimals: 0 },
       ],
     },
-    explanation: "Taxable profit = 25,000 + 5,000 − 0 = 30,000. Tax = 25% × 30,000 = 7,500. This is the worked example from the slides.",
+    explanation: "Taxable profit = 25,000 + 5,000 − 0 = 30,000. Tax = 25% × 30,000 = 7,500.",
     hint: "Add disallowed expenses. Then apply the rate.",
     theoryLink: "/docs/year-end-adjustments-and-tax",
   }),
@@ -515,14 +515,14 @@ export const generatedQuestions: Question[] = [
       "Electricity of the office used for operations.",
     ],
     correct: [1],
-    explanation: "The slide adds back the private Bahamas trip and the fines. Ordinary operating costs stay deductible in that example.",
+    explanation: "The private Bahamas trip and the fines are added back. Ordinary operating costs stay deductible in that example.",
     theoryLink: "/docs/year-end-adjustments-and-tax",
   }),
   q({
     id: "gen-tax-use",
     topic: "year-end-tax",
     type: "multi",
-    prompt: "What can a company do with its profit, according to the slides? Select all that apply.",
+    prompt: "What can a company do with its profit? Select all that apply.",
     options: [
       "Keep it in equity, as a reserve or retained earnings.",
       "Pay a dividend, which reduces equity.",
@@ -530,7 +530,7 @@ export const generatedQuestions: Question[] = [
       "Use the cash profit to repay liabilities.",
     ],
     correct: [0, 1, 3],
-    explanation: "The slides list retaining, distributing, reinvesting and repaying debt. Recording the profit twice would double-count it.",
+    explanation: "A company can retain profit, distribute it, reinvest it, or repay debt. Recording the profit twice would double-count it.",
     theoryLink: "/docs/year-end-adjustments-and-tax",
   }),
   q({
@@ -560,7 +560,7 @@ export const generatedQuestions: Question[] = [
       "An index cannot be compared with another index.",
     ],
     correct: [0],
-    explanation: "The slide's conclusion is about relative growth: wages outpace revenue. It does not prove bankruptcy, and it does not prove the cause.",
+    explanation: "The conclusion is about relative growth: wages outpace revenue. It does not prove bankruptcy, and it does not prove the cause.",
     theoryLink: "/docs/horizontal-analysis",
   }),
   q({
@@ -594,7 +594,7 @@ export const generatedQuestions: Question[] = [
     id: "gen-an-group",
     topic: "analysis",
     type: "single",
-    prompt: "Colruyt's statutory figures and the group's consolidated figures differ on the slide. What does a statutory annual account show?",
+    prompt: "Colruyt's statutory figures and the group's consolidated figures differ. What does a statutory annual account show?",
     options: [
       "Every subsidiary, added together automatically.",
       "One legal entity. The group is in the consolidated accounts.",
@@ -602,10 +602,10 @@ export const generatedQuestions: Question[] = [
       "Only the cash in the bank.",
     ],
     correct: [1],
-    explanation: "The slides contrast a single annual account with the consolidated one. Comparing them without noticing that is a real analysis mistake.",
+    explanation: "A single annual account is not the same as the consolidated one. Comparing them without noticing that is a real analysis mistake.",
     theoryLink: "/docs/horizontal-analysis",
     confidence: "medium",
-    note: "The Colruyt numbers on the slide are an illustration. The exam point is single versus consolidated, not those figures.",
+    note: "The Colruyt numbers are an illustration. The exam point is single versus consolidated, not those figures.",
   }),
   q({
     id: "gen-rt-match",
@@ -645,7 +645,7 @@ export const generatedQuestions: Question[] = [
     prompt: "Equity is €60,000 and total assets are €100,000. What is the solvency ratio from the class example?",
     options: ["60%.", "40%.", "167%.", "6%."],
     correct: [0],
-    explanation: "Solvency = equity / total assets = 60,000 / 100,000 = 60%. The slides call a figure above about 30% usually healthy. Debt ratio in the same example is 40%.",
+    explanation: "Solvency = equity / total assets = 60,000 / 100,000 = 60%. A figure above about 30% is treated as usually healthy. Debt ratio in the same example is 40%.",
     theoryLink: "/docs/roe",
   }),
   q({
@@ -709,7 +709,7 @@ export const generatedQuestions: Question[] = [
     options: ["True", "False"],
     correct: [1],
     explanation: "False. EBITDA leaves out depreciation, interest and tax. It still ignores changes in receivables, inventory and payables, and it is not the bank balance.",
-    note: "One analysis slide calls EBITDA operational cash flow. Use that as a rough reading of operations, not as the bank account. See the teacher note.",
+    note: "One loose description calls EBITDA operational cash flow. Use that as a rough reading of operations, not as the bank account.",
     confidence: "medium",
     theoryLink: "/docs/ebitda",
   }),
@@ -717,7 +717,7 @@ export const generatedQuestions: Question[] = [
     id: "gen-sc-length",
     topic: "scrum",
     type: "single",
-    prompt: "How long is a sprint, according to the project-management slides?",
+    prompt: "How long is a sprint?",
     options: ["Between 1 and 4 weeks.", "Always 6 months.", "One day, and never longer.", "Until the customer stops sending email."],
     correct: [0],
     explanation: "The team chooses a length between 1 and 4 weeks. During that sprint the product owner does not reorder the sprint backlog.",
@@ -730,14 +730,14 @@ export const generatedQuestions: Question[] = [
     prompt: "The Product Owner may reorder the sprint backlog halfway through the sprint.",
     options: ["True", "False"],
     correct: [1],
-    explanation: "False. The slides say the product owner cannot change the priorities of items during the sprint. The product backlog can change after the review.",
+    explanation: "False. The product owner cannot change the priorities of items during the sprint. The product backlog can change after the review.",
     theoryLink: "/docs/scrum",
   }),
   q({
     id: "gen-sc-master",
     topic: "scrum",
     type: "single",
-    prompt: "Which description of the Scrum Master matches the slides?",
+    prompt: "Which description matches the Scrum Master?",
     options: [
       "The Scrum Master is the project manager and may also be the Product Owner.",
       "The Scrum Master looks after the Scrum process, and is not the Product Owner.",
@@ -745,7 +745,7 @@ export const generatedQuestions: Question[] = [
       "The Scrum Master signs the annual accounts.",
     ],
     correct: [1],
-    explanation: "The slide lists four points: a role that can rotate, not the same as the project manager, responsible for the process, and not the same person as the product owner.",
+    explanation: "Four points: a role that can rotate, not the same as the project manager, responsible for the process, and not the same person as the product owner.",
     theoryLink: "/docs/scrum",
   }),
   q({
@@ -767,7 +767,7 @@ export const generatedQuestions: Question[] = [
     id: "gen-sc-project",
     topic: "scrum",
     type: "single",
-    prompt: "Which activity best fits the slide's idea of a project (temporary and unique)?",
+    prompt: "Which activity best fits a project (temporary and unique)?",
     options: [
       "The permanent maintenance of an IT data centre.",
       "The roll-out of a new IT system.",
@@ -778,7 +778,7 @@ export const generatedQuestions: Question[] = [
     explanation: "A project ends, and it is not a routine operation. Ongoing maintenance, a repeated pizza, and the payroll run fail that test. A roll-out is temporary and unique.",
     theoryLink: "/docs/scrum",
     confidence: "medium",
-    note: "The slide asks you to judge a mixed list. Routine operations are the intended contrast.",
+    note: "Routine operations are the intended contrast.",
   }),
   q({
     id: "gen-sc-smart",
@@ -792,14 +792,14 @@ export const generatedQuestions: Question[] = [
       "SMART goals are only allowed in waterfall.",
     ],
     correct: [0],
-    explanation: "SMART on the slides: specific, measurable, achievable, realistic/relevant, time-related. “Better” has no measure and no deadline.",
+    explanation: "SMART means specific, measurable, achievable, realistic/relevant, and time-related. “Better” has no measure and no deadline.",
     theoryLink: "/docs/scrum",
   }),
   q({
     id: "gen-sc-triple",
     topic: "scrum",
     type: "single",
-    prompt: "The triple constraint on the project slide is the balance of:",
+    prompt: "The triple constraint of a project is the balance of:",
     options: [
       "Scope, time and cost.",
       "Debit, credit and tax.",
@@ -855,7 +855,7 @@ export const generatedQuestions: Question[] = [
     id: "gen-xl-charts",
     topic: "excel",
     type: "matching",
-    prompt: "Match the question to the display the data-literacy slides recommend.",
+    prompt: "Match the question to the display that fits it.",
     items: {
       pairs: [
         { left: "Compare revenue of five product categories", right: "Bar or column chart" },
@@ -875,7 +875,7 @@ export const generatedQuestions: Question[] = [
     prompt: "Building a pivot table changes the cells of the source data.",
     options: ["True", "False"],
     correct: [1],
-    explanation: "False. The slides say a pivot groups and aggregates. It does not alter the source table.",
+    explanation: "False. A pivot groups and aggregates. It does not alter the source table.",
     theoryLink: "/docs/excel",
     confidence: "medium",
   }),
@@ -899,7 +899,7 @@ export const generatedQuestions: Question[] = [
     id: "gen-fte-class",
     topic: "analysis",
     type: "numeric",
-    prompt: "The slide marks this as a possible exam question. A company has 6 full-time employees, 3 employees at 4/5, and 2 half-time employees. How many people work there, and how many FTEs is that?",
+    prompt: "A company has 6 full-time employees, 3 employees at 4/5, and 2 half-time employees. How many people work there, and how many FTEs is that?",
     items: {
       fields: [
         { id: "people", label: "Number of people", answer: classHeadcount, decimals: 0 },
@@ -914,7 +914,7 @@ export const generatedQuestions: Question[] = [
     id: "gen-pay-slip",
     topic: "accounting-flow",
     type: "numeric",
-    prompt: "Use the Belgian rates from the personnel slides: employee social contribution 13.07% of gross, employer social contribution 25% of gross. Gross salary €3,000. Withholding tax €650. Calculate the employee social contribution, net salary, and total cost for the employer (2 decimals).",
+    prompt: "Use these Belgian rates: employee social contribution 13.07% of gross, employer social contribution 25% of gross. Gross salary €3,000. Withholding tax €650. Calculate the employee social contribution, net salary, and total cost for the employer (2 decimals).",
     items: {
       fields: [
         { id: "employee", label: "Employee social contribution", answer: employeeRsz, decimals: 2 },
@@ -926,7 +926,7 @@ export const generatedQuestions: Question[] = [
     hint: "Net pay is not the employer's expense. Add the employer's social contribution to the gross.",
     theoryLink: "/docs/personnel",
     confidence: "medium",
-    note: "The slides also mention a different base for manual workers (108%). This question uses the employee example on the payslip.",
+    note: "Manual workers use a different base (108%). This question uses the employee example on the payslip.",
   }),
   q({
     id: "gen-notes-why",
@@ -940,14 +940,14 @@ export const generatedQuestions: Question[] = [
       "Notes are optional for every Belgian company.",
     ],
     correct: [1],
-    explanation: "The slides use exactly this example: 100,000 could be buildings, cars or servers. The notes also hold valuation rules, and they are legally required.",
+    explanation: "100,000 could be buildings, cars or servers. The notes also hold valuation rules, and they are legally required.",
     theoryLink: "/docs/notes",
   }),
   q({
     id: "gen-notes-gaap",
     topic: "notes",
     type: "single",
-    prompt: "How do the slides contrast Belgian GAAP notes with IFRS notes?",
+    prompt: "How do Belgian GAAP notes differ from IFRS notes?",
     options: [
       "Belgian GAAP uses a fixed format and is aimed at national filing. IFRS is more flexible and much more detailed for listed groups.",
       "They are the same document.",
@@ -970,14 +970,14 @@ export const generatedQuestions: Question[] = [
       "The receivable is equity, so it cannot fall.",
     ],
     correct: [0],
-    explanation: "The year-end slides use doubtful receivables as a prudence case. Likely losses are recognised. Uncertain revenue is not.",
+    explanation: "Doubtful receivables are a prudence case. Likely losses are recognised. Uncertain revenue is not.",
     theoryLink: "/docs/year-end-adjustments-and-tax",
   }),
   q({
     id: "gen-fill-dep",
     topic: "capex-opex-depreciation",
     type: "fill",
-    prompt: "Complete the sentence from the depreciation slides. Depreciation is an ___ in the income statement. It is not a cash ___.",
+    prompt: "Complete the sentence. Depreciation is an ___ in the income statement. It is not a cash ___.",
     items: {
       blanks: [
         { id: "b1", label: "Depreciation is an ___", accepted: ["expense", "cost", "operating expense"] },
@@ -1047,7 +1047,7 @@ export const generatedQuestions: Question[] = [
     prompt: "Explain the difference between CAPEX and OPEX, and say where each one appears in the accounts.",
     items: {
       modelAnswer:
-        "CAPEX is a purchase the company will use for more than a year, such as a van or laptops. It is placed on the balance sheet as an asset and then depreciated. OPEX is used up within the year, such as rent, advertising, or cartridges. OPEX is an expense on the income statement immediately. The test on the slides is the useful life: over one year, or under one year.",
+        "CAPEX is a purchase the company will use for more than a year, such as a van or laptops. It is placed on the balance sheet as an asset and then depreciated. OPEX is used up within the year, such as rent, advertising, or cartridges. OPEX is an expense on the income statement immediately. The test is the useful life: over one year, or under one year.",
       keywords: [
         { id: "k1", text: "CAPEX has a useful life longer than one year." },
         { id: "k2", text: "CAPEX is an asset on the balance sheet." },
@@ -1191,7 +1191,7 @@ export const generatedQuestions: Question[] = [
     prompt: "What does EBITDA leave out, and why is it not the cash in the bank?",
     items: {
       modelAnswer:
-        "EBITDA starts from the operating result and adds back depreciation and amortisation, so it is before interest, tax, and the wear-and-tear of assets. That makes two companies easier to compare when their loans and their assets differ. It is not cash in the bank. Customers may not have paid, inventory may have risen, and payables may have moved. Depreciation was already a non-cash expense. Calling EBITDA “operational cash flow”, as one slide does, is a rough description of operations, not a bank balance.",
+        "EBITDA starts from the operating result and adds back depreciation and amortisation, so it is before interest, tax, and the wear-and-tear of assets. That makes two companies easier to compare when their loans and their assets differ. It is not cash in the bank. Customers may not have paid, inventory may have risen, and payables may have moved. Depreciation was already a non-cash expense. Calling EBITDA “operational cash flow” is a rough description of operations, not a bank balance.",
       keywords: [
         { id: "k1", text: "EBITDA excludes interest, tax, and depreciation or amortisation." },
         { id: "k2", text: "It is useful when financing or asset age would distort the comparison." },

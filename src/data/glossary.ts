@@ -53,7 +53,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: "Gearing", topic: "ratios", definition: "Net financial debt divided by equity. Net financial debt is interest-bearing debt minus cash.", example: "(30,000 − 13,000) / 60,000 = 28.3%." },
   { term: "Scrum", topic: "scrum", definition: "An agile way of running a project in short sprints, with a working increment at the end of each one.", example: "A hospital appointment app, where the needs become clear only after a first version." },
   { term: "Product Owner", topic: "scrum", definition: "The person who orders the product backlog and decides the priority of user stories. Not the same person as the Scrum Master.", example: "The product owner says which stories matter most to the customer." },
-  { term: "Scrum Master", topic: "scrum", definition: "The person who looks after the Scrum process. The slides say this is not the project manager, and not the product owner.", example: "The Scrum Master helps the team follow the sprint rules." },
+  { term: "Scrum Master", topic: "scrum", definition: "The person who looks after the Scrum process. This is not the project manager, and not the product owner.", example: "The Scrum Master helps the team follow the sprint rules." },
   { term: "Sprint", topic: "scrum", definition: "A fixed short cycle, 1 to 4 weeks, in which the team finishes a chosen slice of the backlog.", example: "During the sprint the product owner does not reorder that sprint's backlog." },
   { term: "Product backlog", topic: "scrum", definition: "The ordered list of user stories for the whole product. It can change after a sprint review.", example: "Doctors see a first version and new stories are added." },
   { term: "Sprint backlog", topic: "scrum", definition: "The stories the team committed to for the current sprint.", example: "Chosen at the start of the sprint and then left stable." },
@@ -74,7 +74,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: "Mission", topic: "company", definition: "Why the organisation exists now: what it does, and for whom.", example: "A mission answers “why do we exist?”" },
   { term: "Vision", topic: "company", definition: "The long-term picture of where the organisation wants to go.", example: "A vision answers “where do we want to go?”" },
   { term: "Strategy", topic: "company", definition: "The choices that should take the organisation from the mission toward the vision: markets, offer, and how it is different.", example: "A strategy answers “how will we do that?”" },
-  { term: "Limited liability", topic: "company", definition: "The owners are not personally responsible for the company's debts, beyond what they invested. This is the idea of a BV or NV on the slides.", example: "A sole proprietor, by contrast, is personally liable." },
+  { term: "Limited liability", topic: "company", definition: "The owners are not personally responsible for the company's debts, beyond what they invested. This is the idea of a BV or an NV.", example: "A sole proprietor, by contrast, is personally liable." },
   { term: "User story", topic: "scrum", definition: "A backlog item written as value for a user. Stories are estimated in points. Tasks under a story are in hours.", example: "“As a patient I can book a blood test” is a story. “Add the date picker” is a task." },
   { term: "Scope creep", topic: "scrum", definition: "The work quietly growing beyond what was agreed, which pushes time and cost.", example: "“While you are here, can you also add payments, chat, and a portal?”" },
 ];

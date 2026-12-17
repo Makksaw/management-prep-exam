@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { QuestionView } from "../components/QuestionView";
 import { RichText } from "../components/RichText";
 import { LESSONS, lessonById, questionsForLesson } from "../data/lessons";
 import { isAnswered } from "../lib/answers";
 import { gradeAnswer } from "../lib/checker";
+import { useMemory } from "../lib/memory";
 import { useProgress } from "../progress";
 import type { AnswerValue, Question } from "../types";
 
@@ -76,6 +77,14 @@ export function LearnIndexPage() {
   );
 }
 
+type CheckSnap = {
+  index: number;
+  value: AnswerValue;
+  revealed: boolean;
+  finished: boolean;
+  recorded: boolean;
+};
+
 function LessonCheck({
   lessonId,
   questions,
@@ -86,17 +95,21 @@ function LessonCheck({
   onFinished: () => void;
 }) {
   const { record } = useProgress();
-  const [index, setIndex] = useState(0);
-  const [value, setValue] = useState<AnswerValue>({});
-  const [revealed, setRevealed] = useState(false);
-  const [finished, setFinished] = useState(false);
+  const [snap, setSnap] = useMemory<CheckSnap>(`lesson:${lessonId}`, {
+    index: 0,
+    value: {},
+    revealed: false,
+    finished: false,
+    recorded: false,
+  });
+  const marked = useRef(false);
 
   useEffect(() => {
-    setIndex(0);
-    setValue({});
-    setRevealed(false);
-    setFinished(false);
-  }, [lessonId]);
+    if (snap.finished && !marked.current) {
+      marked.current = true;
+      onFinished();
+    }
+  }, [snap.finished, onFinished]);
 
   if (questions.length === 0) {
     return (
@@ -109,7 +122,7 @@ function LessonCheck({
     );
   }
 
-  if (finished) {
+  if (snap.finished) {
     return (
       <section className="card score-card">
         <p className="kicker">Check</p>
@@ -119,18 +132,23 @@ function LessonCheck({
     );
   }
 
+  const index = Math.min(Math.max(0, snap.index || 0), questions.length - 1);
   const question = questions[index];
+  const value = snap.value ?? {};
 
   function next() {
-    if (question.type === "open") record(question.id, gradeAnswer(question, value).fraction);
+    if (question.type === "open" && !snap.recorded) record(question.id, gradeAnswer(question, value).fraction);
     if (index + 1 >= questions.length) {
-      setFinished(true);
-      onFinished();
+      setSnap((current) => ({ ...current, finished: true, recorded: true }));
       return;
     }
-    setIndex((current) => current + 1);
-    setValue({});
-    setRevealed(false);
+    setSnap((current) => ({
+      ...current,
+      index: index + 1,
+      value: {},
+      revealed: false,
+      recorded: false,
+    }));
   }
 
   return (
@@ -141,27 +159,33 @@ function LessonCheck({
       <QuestionView
         question={question}
         value={value}
-        onChange={setValue}
-        revealed={revealed}
+        onChange={(nextValue) => setSnap((current) => ({ ...current, value: nextValue }))}
+        revealed={snap.revealed}
         showStatus
         hintOpenByDefault
         indexLabel="Try it"
       />
       <div className="actions">
-        {!revealed && (
+        {!snap.revealed && (
           <button
             type="button"
             className="btn primary"
             disabled={!isAnswered(question, value)}
             onClick={() => {
-              setRevealed(true);
-              if (question.type !== "open") record(question.id, gradeAnswer(question, value).fraction);
+              if (!snap.recorded && question.type !== "open") {
+                record(question.id, gradeAnswer(question, value).fraction);
+              }
+              setSnap((current) => ({
+                ...current,
+                revealed: true,
+                recorded: question.type === "open" ? current.recorded : true,
+              }));
             }}
           >
             Check answer
           </button>
         )}
-        {revealed && (
+        {snap.revealed && (
           <button type="button" className="btn primary" onClick={next}>
             {index + 1 === questions.length ? "Finish the check" : "Next question"}
           </button>
@@ -240,6 +264,7 @@ export function LessonPage() {
           </p>
         </header>
         <LessonCheck
+          key={lesson.id}
           lessonId={lesson.id}
           questions={check}
           onFinished={() => markLearned(lesson.id)}

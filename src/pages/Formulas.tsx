@@ -13,8 +13,8 @@ export function FormulasPage() {
         <p className="kicker">Cheat sheet</p>
         <h1>Formulas on one page</h1>
         <p className="lede">
-          The index on the exam is new / base × 100. One early slide writes the same idea as 1.17. If the column says
-          “2022 = 100”, use 117, not 1.17.
+          The index on the exam is new / base × 100. An early worked example writes the same idea as 1.17. If the column
+          says “2022 = 100”, use 117, not 1.17.
         </p>
         <Link className="btn" to="/flashcards">
           Flip them as cards

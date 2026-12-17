@@ -1,10 +1,18 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Session } from "../components/Session";
 import { questions } from "../data/questions";
 import { TOPICS, topicLabel } from "../data/topics";
 import type { QuestionType } from "../types";
+import { clearMemory, useMemory } from "../lib/memory";
 import { mulberry32, shuffle } from "../lib/numbers";
+
+type PracticeSetup = {
+  type: QuestionType | "all";
+  count: number;
+  started: boolean;
+  seed: number;
+};
 
 const TYPES: Array<QuestionType | "all"> = [
   "all",
@@ -21,10 +29,15 @@ const TYPES: Array<QuestionType | "all"> = [
 export function PracticePage() {
   const [params, setParams] = useSearchParams();
   const topic = params.get("topic") ?? "all";
-  const [type, setType] = useState<QuestionType | "all">("all");
-  const [count, setCount] = useState(10);
-  const [started, setStarted] = useState(false);
-  const [seed, setSeed] = useState(1);
+  const [setup, setSetup] = useMemory<PracticeSetup>("practice-setup", {
+    type: "all",
+    count: 10,
+    started: false,
+    seed: 1,
+  });
+  const type = TYPES.includes(setup.type) ? setup.type : "all";
+  const count = [0, 5, 10, 20].includes(setup.count) ? setup.count : 10;
+  const { started, seed } = setup;
 
   useEffect(() => {
     document.title = "Practice · Management ACS104";
@@ -53,8 +66,8 @@ export function PracticePage() {
         className="card filters"
         onSubmit={(event) => {
           event.preventDefault();
-          setStarted(true);
-          setSeed((value) => value + 1);
+          clearMemory(`practice:${seed}`);
+          setSetup((current) => ({ ...current, started: true, seed: current.seed + 1 }));
         }}
       >
         <label>
@@ -66,7 +79,7 @@ export function PracticePage() {
               if (event.target.value === "all") next.delete("topic");
               else next.set("topic", event.target.value);
               setParams(next);
-              setStarted(false);
+              setSetup((current) => ({ ...current, started: false }));
             }}
           >
             <option value="all">All topics</option>
@@ -82,8 +95,11 @@ export function PracticePage() {
           <select
             value={type}
             onChange={(event) => {
-              setType(event.target.value as QuestionType | "all");
-              setStarted(false);
+              setSetup((current) => ({
+                ...current,
+                type: event.target.value as QuestionType | "all",
+                started: false,
+              }));
             }}
           >
             {TYPES.map((item) => (
@@ -98,8 +114,7 @@ export function PracticePage() {
           <select
             value={String(count)}
             onChange={(event) => {
-              setCount(Number(event.target.value));
-              setStarted(false);
+              setSetup((current) => ({ ...current, count: Number(event.target.value), started: false }));
             }}
           >
             <option value="5">5</option>
@@ -116,6 +131,7 @@ export function PracticePage() {
       {started && (
         <Session
           questions={session}
+          memoryKey={`practice:${seed}`}
           empty={<p>Nothing matches those filters. Widen the topic or the type.</p>}
         />
       )}

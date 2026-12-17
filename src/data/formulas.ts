@@ -174,7 +174,7 @@ export const FORMULAS: FormulaCard[] = [
     name: "Solvency",
     topic: "ratios",
     expr: "Equity / total assets",
-    example: "60,000 / 100,000 = 60%. The slides call above 30% usually healthy.",
+    example: "60,000 / 100,000 = 60%. Above about 30% is treated as usually healthy.",
     when: "How much of the assets is financed by the owners.",
   },
   {

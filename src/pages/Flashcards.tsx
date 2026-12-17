@@ -1,26 +1,32 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { FORMULAS } from "../data/formulas";
 import { TOPICS } from "../data/topics";
+import { useMemory } from "../lib/memory";
 
 export function FlashcardsPage() {
-  const [topic, setTopic] = useState("all");
-  const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
+  const [cardState, setCardState] = useMemory("flashcards", { topic: "all", index: 0, flipped: false });
+  const topic = cardState.topic || "all";
+  const index = Number.isInteger(cardState.index) ? cardState.index : 0;
+  const flipped = Boolean(cardState.flipped);
   useEffect(() => {
     document.title = "Formula cards · Management ACS104";
   }, []);
 
   const cards = useMemo(
-    () => FORMULAS.filter((card) => topic === "all" || card.topic === topic),
+    () => FORMULAS.filter((item) => topic === "all" || item.topic === topic),
     [topic]
   );
-  const card = cards[index] ?? cards[0];
+  const safeIndex = cards.length ? ((index % cards.length) + cards.length) % cards.length : 0;
+  const card = cards[safeIndex];
 
   function go(delta: number) {
     if (cards.length === 0) return;
-    setIndex((current) => (current + delta + cards.length) % cards.length);
-    setFlipped(false);
+    setCardState((current) => ({
+      ...current,
+      index: (safeIndex + delta + cards.length) % cards.length,
+      flipped: false,
+    }));
   }
 
   return (
@@ -34,9 +40,7 @@ export function FlashcardsPage() {
         <select
           value={topic}
           onChange={(event) => {
-            setTopic(event.target.value);
-            setIndex(0);
-            setFlipped(false);
+            setCardState({ topic: event.target.value, index: 0, flipped: false });
           }}
         >
           <option value="all">All</option>
@@ -48,8 +52,13 @@ export function FlashcardsPage() {
         </select>
       </label>
       {card && (
-        <button type="button" className="flash" onClick={() => setFlipped((value) => !value)} aria-pressed={flipped}>
-          <span className="kicker">{flipped ? "Back" : "Front"} · {index + 1}/{cards.length}</span>
+        <button
+          type="button"
+          className="flash"
+          onClick={() => setCardState((current) => ({ ...current, flipped: !current.flipped }))}
+          aria-pressed={flipped}
+        >
+          <span className="kicker">{flipped ? "Back" : "Front"} · {safeIndex + 1}/{cards.length}</span>
           {flipped ? (
             <>
               <p className="expr">{card.expr}</p>

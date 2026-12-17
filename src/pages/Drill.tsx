@@ -1,25 +1,39 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { AnswerValue } from "../types";
 import { QuestionView } from "../components/QuestionView";
 import { isAnswered } from "../lib/answers";
-import { FAMILIES, generateDrill, type Drill } from "../lib/generators";
+import { FAMILIES, generateDrill } from "../lib/generators";
+import { useMemory } from "../lib/memory";
 import { mulberry32 } from "../lib/numbers";
 
+type DrillMemory = {
+  family: string;
+  seed: number | null;
+  value: AnswerValue;
+  revealed: boolean;
+};
+
 export function DrillPage() {
-  const [family, setFamily] = useState(FAMILIES[0].id);
-  const [drill, setDrill] = useState<Drill | null>(null);
-  const [value, setValue] = useState<AnswerValue>({});
-  const [revealed, setRevealed] = useState(false);
+  const [snap, setSnap] = useMemory<DrillMemory>("drill", {
+    family: FAMILIES[0].id,
+    seed: null,
+    value: {},
+    revealed: false,
+  });
+  const family = FAMILIES.some((item) => item.id === snap.family) ? snap.family : FAMILIES[0].id;
+  const drill = snap.seed == null ? null : generateDrill(family, mulberry32(snap.seed));
 
   useEffect(() => {
     document.title = "Drills · Management ACS104";
   }, []);
 
   function fresh(nextFamily = family) {
-    const seed = Math.floor(Math.random() * 1_000_000_000);
-    setDrill(generateDrill(nextFamily, mulberry32(seed)));
-    setValue({});
-    setRevealed(false);
+    setSnap({
+      family: nextFamily,
+      seed: Math.floor(Math.random() * 1_000_000_000),
+      value: {},
+      revealed: false,
+    });
   }
 
   return (
@@ -35,8 +49,7 @@ export function DrillPage() {
           <select
             value={family}
             onChange={(event) => {
-              setFamily(event.target.value);
-              setDrill(null);
+              setSnap({ family: event.target.value, seed: null, value: {}, revealed: false });
             }}
           >
             {FAMILIES.map((item) => (
@@ -53,9 +66,20 @@ export function DrillPage() {
       </div>
       {drill && (
         <>
-          <QuestionView question={drill.question} value={value} onChange={setValue} revealed={revealed} showStatus />
-          {!revealed && (
-            <button type="button" className="btn primary" disabled={!isAnswered(drill.question, value)} onClick={() => setRevealed(true)}>
+          <QuestionView
+            question={drill.question}
+            value={snap.value}
+            onChange={(value) => setSnap((current) => ({ ...current, value }))}
+            revealed={snap.revealed}
+            showStatus
+          />
+          {!snap.revealed && (
+            <button
+              type="button"
+              className="btn primary"
+              disabled={!isAnswered(drill.question, snap.value)}
+              onClick={() => setSnap((current) => ({ ...current, revealed: true }))}
+            >
               Check answer
             </button>
           )}

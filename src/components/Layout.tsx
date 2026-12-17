@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import { useProgress } from "../progress";
+import { Calculator } from "./Calculator";
 
 const LINKS = [
   ["/", "Home"],
@@ -52,10 +53,10 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main" className="shell">
         {children}
       </main>
+      <Calculator />
       <footer className="footer">
         <p>
-          A study aid for the January exam. Questions marked unverified were written from the slides, not from an official
-          solution key.
+          A study aid for the January exam. Questions marked unverified are practice, not an official solution key.
         </p>
       </footer>
     </>

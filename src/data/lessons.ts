@@ -41,7 +41,7 @@ export const LESSONS: Lesson[] = [
     remember: [
       "Natural person: a human, personally liable. Legal person: the company itself.",
       "Mission = why, now. Vision = where. Strategy = how we get there.",
-      "The slides print €61,500 as the NV equity figure, and “sufficient funds” for a BV. Learn the contrast. Confirm the exact legal number with your teacher if a question asks you to memorise it.",
+      "An NV is shown with equity of €61,500, and a BV with “sufficient funds”. Learn the contrast. Confirm the exact legal number with your teacher if a question asks you to memorise it.",
     ],
     exampleTitle: "One sentence each",
     example: "“We build appointment software for hospitals” is a mission. “Every Belgian hospital books through us” is a vision. “We start with one department and ship a working slice every month” is a strategy.",
@@ -243,7 +243,7 @@ export const LESSONS: Lesson[] = [
     ],
     remember: [
       "Revenue 80,000 → 90,000 → 105,000. Change from 2022 to 2023 is +10,000. Index 2023 is 112.5. Index 2024 is 131.3.",
-      "One slide writes 105,000 / 90,000 = 1.17. The worked table and the mock want the index form, 117 or 112.5. 1.17 and 117 are not the same answer.",
+      "One worked example writes 105,000 / 90,000 = 1.17. The worked table and the mock want the index form, 117 or 112.5. 1.17 and 117 are not the same answer.",
       "6 full-time, 3 at 4/5, 2 at half-time: 11 people, and 6 + 2.4 + 1 = 9.4 FTE.",
     ],
     exampleTitle: "Personnel eating a larger share",
@@ -269,7 +269,7 @@ export const LESSONS: Lesson[] = [
     ],
     exampleTitle: "Why quick is stricter",
     example: "Inventories may not sell in time. The quick ratio pretends they are not there. If you subtract zero inventory and get a different number from the current ratio, the arithmetic is wrong.",
-    trap: "The mock asks what EBITDA “mainly” excludes, and the intended answer is depreciation and impairment. Calling EBITDA the cash in the bank is the slide's loose wording, not the definition.",
+    trap: "The mock asks what EBITDA “mainly” excludes, and the intended answer is depreciation and impairment. Calling EBITDA the cash in the bank is loose wording, not the definition.",
   },
   {
     id: "scrum",
@@ -280,7 +280,7 @@ export const LESSONS: Lesson[] = [
     idea: "A project ends, and it is unique. Scrum fits when the requirements will move and a usable slice is worth shipping.",
     paragraphs: [
       "Permanent work is not a project. Baking the same pizza every day, or keeping a data centre running, is operations. Rolling out a new IT system is a project: temporary and unique. SMART goals are specific, measurable, achievable, relevant, and time-related. Scope, time and cost move together. [[Scope creep]] is the work growing after you thought it was agreed.",
-      "[[Scrum]] runs in a [[sprint]] of 1 to 4 weeks. The [[product backlog]] is the ordered list of stories. The [[Product Owner]] orders it. The [[sprint backlog]] is the slice for this sprint, and the product owner does not reorder it mid-sprint. The [[Scrum Master]] guards the process. The slides say this person is not the project manager and is not the product owner. The review inspects the working [[increment]] with stakeholders. The retrospective, after the review, inspects how the team worked.",
+      "[[Scrum]] runs in a [[sprint]] of 1 to 4 weeks. The [[product backlog]] is the ordered list of stories. The [[Product Owner]] orders it. The [[sprint backlog]] is the slice for this sprint, and the product owner does not reorder it mid-sprint. The [[Scrum Master]] guards the process. This person is not the project manager and is not the product owner. The review inspects the working [[increment]] with stakeholders. The retrospective, after the review, inspects how the team worked.",
     ],
     remember: [
       "During the sprint the product owner does not reorder the sprint backlog.",
@@ -289,7 +289,7 @@ export const LESSONS: Lesson[] = [
     ],
     exampleTitle: "The hospital app",
     example: "Doctors only know the real requirements after they see a first version, and patients should use part of the app early. The backlog can change after each review, and every sprint leaves something working. “No backlog”, “the product owner edits the sprint backlog mid-sprint”, and “the full scope is frozen” are the wrong reasons to choose Scrum.",
-    trap: "Do not invent a Daily Scrum answer from general knowledge. The slides you can read stress planning, the review and the retrospective. Use your teacher's wording if they drilled the daily event in class.",
+    trap: "Do not invent a Daily Scrum answer from general knowledge. The notes stress planning, the review and the retrospective. Use your teacher's wording if they drilled the daily event in class.",
   },
   {
     id: "excel",

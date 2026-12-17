@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { RichText } from "../components/RichText";
 import { DOC_GROUPS, DOC_PAGES, getDoc, type DocBlock } from "../data/docs";
 import { lessonForDoc } from "../data/lessons";
+import { useMemory } from "../lib/memory";
 
 function blockText(block: DocBlock): string {
   if (block.kind === "p" || block.kind === "h2" || block.kind === "trap") return block.text;
@@ -55,7 +56,7 @@ function Blocks({ blocks }: { blocks: DocBlock[] }) {
 
 export function DocsPage() {
   const { slug } = useParams();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useMemory("docs-search", "");
   const page = slug ? getDoc(slug) : undefined;
   useEffect(() => {
     document.title = `${page?.title ?? "Theory"} · Management ACS104`;
