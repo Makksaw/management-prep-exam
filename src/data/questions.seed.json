@@ -1,0 +1,686 @@
+{
+  "meta": {
+    "course": "Management ACS104",
+    "source": "Teacher's mock exam (20 questions) photographed and recorded by a student",
+    "language": "en",
+    "note": "Questions with verified:false or confidence low/medium need teacher confirmation. Answers marked verified:true were computed and cross-checked but no official solution key was seen."
+  },
+  "questions": [
+    {
+      "id": "mock-q01",
+      "topic": "governance",
+      "type": "multi",
+      "points": 1,
+      "prompt": "Which of the following tasks are among the responsibilities of the board of directors in a software development company? (Select all correct answers)",
+      "explanation": "The board appoints the CEO and other C-level positions and approves the company policy and strategic direction. Recruiting employees and directing the management team day to day are management/CEO tasks.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "Appointing the CEO and other C-level positions.",
+        "Recruiting new employees.",
+        "Directing the entire management team and monitoring its performance.",
+        "Approving the company policy and the strategic direction."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "theoryLink": "/docs/governance"
+    },
+    {
+      "id": "mock-q02",
+      "topic": "governance",
+      "type": "single",
+      "points": 1,
+      "prompt": "An IT consultant builds a CRM system that automatically synchronises invoices, customers and payments with the accounting records. Which function of financial accounting is he mainly supporting with this?",
+      "explanation": "Financial accounting is about external and legal reporting (annual accounts, tax). Strategic decisions and budgets are management accounting.",
+      "source": "mock-exam",
+      "verified": false,
+      "confidence": "medium",
+      "options": [
+        "Improving internal strategic decision-making",
+        "Complying with legal reporting requirements",
+        "Optimising project budgets",
+        "Calculating taxable income"
+      ],
+      "correct": [
+        1
+      ],
+      "note": "Answer chosen by the student in the mock exam; no official solution seen. Confirm with the teacher.",
+      "theoryLink": "/docs/financial-vs-management-accounting"
+    },
+    {
+      "id": "mock-q03",
+      "topic": "balance-sheet",
+      "type": "single",
+      "points": 1,
+      "prompt": "Which combination most correctly describes the difference between non-current and current assets?",
+      "explanation": "Non-current assets stay in the company for more than one year; current assets are converted into cash within the year.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "Non-current assets stay in the company for more than one year; current assets are converted into cash within the year",
+        "Non-current assets are on the credit side of the balance sheet; current assets on the debit side",
+        "Non-current assets include only tangible items; current assets include only cash investments",
+        "Non-current assets are acquired for sale; current assets for production"
+      ],
+      "correct": [
+        0
+      ],
+      "theoryLink": "/docs/balance-sheet"
+    },
+    {
+      "id": "mock-q04",
+      "topic": "balance-sheet",
+      "type": "matching",
+      "points": 1,
+      "prompt": "Match each balance sheet item to the correct example:",
+      "explanation": "Tangible fixed assets are physical long-term assets; receivables are what customers still owe; cash equivalents are money in bank accounts; equity is what owners contributed or retained.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "items": {
+        "pairs": [
+          {
+            "left": "Tangible fixed assets",
+            "right": "Servers and network infrastructure"
+          },
+          {
+            "left": "Receivables",
+            "right": "Unpaid customer invoices"
+          },
+          {
+            "left": "Cash and cash equivalents",
+            "right": "Money in a current account"
+          },
+          {
+            "left": "Equity",
+            "right": "Contributions by shareholders"
+          }
+        ]
+      },
+      "theoryLink": "/docs/balance-sheet"
+    },
+    {
+      "id": "mock-q05",
+      "topic": "balance-sheet",
+      "type": "table",
+      "points": 1,
+      "prompt": "ByteWise has the balance sheet below. Then the three events take place. Complete the balance sheet after these events.\n\n**Balance sheet before**\n\n| ASSETS | EUR | LIABILITIES + EQUITY | EUR |\n|---|---|---|---|\n| Computer equipment | 16,000 | Equity | 18,000 |\n| Office furniture | 5,000 | Bank loan | 12,000 |\n| Parts inventory | 3,000 | Trade payables | 6,000 |\n| Trade receivables | 8,000 | Tax payable | 2,000 |\n| Bank account | 6,000 | | |\n| **Total assets** | 38,000 | **Total liabilities + equity** | 38,000 |\n\n**Events**\n1. ByteWise buys a printer for EUR 900 and pays immediately.\n2. A customer pays an invoice from last month: EUR 2,500.\n3. ByteWise orders a laptop for EUR 1,400. The laptop will be delivered and invoiced next month.",
+      "explanation": "Event 1: computer equipment +900, bank -900. Event 2: bank +2,500, trade receivables -2,500. Event 3: an order is not booked; nothing happens until delivery/invoice, so trade payables stay 6,000. Total stays 38,000.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "items": {
+        "fields": [
+          {
+            "id": "computer_equipment",
+            "label": "Computer equipment",
+            "answer": 16900,
+            "given": false
+          },
+          {
+            "id": "office_furniture",
+            "label": "Office furniture",
+            "answer": 5000,
+            "given": true
+          },
+          {
+            "id": "parts_inventory",
+            "label": "Parts inventory",
+            "answer": 3000,
+            "given": true
+          },
+          {
+            "id": "trade_receivables",
+            "label": "Trade receivables",
+            "answer": 5500,
+            "given": false
+          },
+          {
+            "id": "bank_account",
+            "label": "Bank account",
+            "answer": 7600,
+            "given": false
+          },
+          {
+            "id": "total_assets",
+            "label": "Total assets",
+            "answer": 38000,
+            "given": false
+          },
+          {
+            "id": "equity",
+            "label": "Equity",
+            "answer": 18000,
+            "given": true
+          },
+          {
+            "id": "bank_loan",
+            "label": "Bank loan",
+            "answer": 12000,
+            "given": true
+          },
+          {
+            "id": "trade_payables",
+            "label": "Trade payables",
+            "answer": 6000,
+            "given": false
+          },
+          {
+            "id": "tax_payable",
+            "label": "Tax payable",
+            "answer": 2000,
+            "given": true
+          }
+        ]
+      },
+      "theoryLink": "/docs/balance-sheet-events"
+    },
+    {
+      "id": "mock-q06",
+      "topic": "income-statement",
+      "type": "table",
+      "points": 1,
+      "prompt": "ByteWise has the income statement and the balance sheet below. Then the three events take place. Complete both statements after these events.\n\n**Income statement (before)**\n\n| | EUR |\n|---|---|\n| Consultancy revenue | 72,000 |\n| Hosting expenses | 9,000 |\n| Personnel expenses | 36,000 |\n| Marketing expenses | 5,000 |\n| **Operating result** | 22,000 |\n| Financial income | 400 |\n| Interest expense | 1,400 |\n| **Profit before tax** | 21,000 |\n\n**Balance sheet (before)**\n\n| ASSETS | EUR | LIABILITIES + EQUITY | EUR |\n|---|---|---|---|\n| Computer equipment | 24,000 | Founders' contributions | 17,000 |\n| Trade receivables | 11,000 | Profit for the year | 21,000 |\n| Bank account | 13,000 | Bank loan | 7,000 |\n| | | Trade payables | 3,000 |\n| **Total assets** | 48,000 | **Total liabilities + equity** | 48,000 |\n\n**Events**\n1. ByteWise sends a customer an invoice of EUR 3,500 for consultancy work this month. The customer will pay next month.\n2. The bank charges EUR 600 interest on the loan and takes the amount from the bank account.\n3. ByteWise pays a hosting invoice from last month: EUR 1,200.",
+      "explanation": "Event 1: revenue +3,500 (accrual principle), trade receivables +3,500. Event 2: interest expense +600, bank -600. Event 3: the hosting cost was already an expense last month, so only the balance sheet changes: bank -1,200, trade payables -1,200. Profit for the year equals the new profit before tax.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "medium",
+      "items": {
+        "fields": [
+          {
+            "id": "revenue",
+            "label": "Consultancy revenue",
+            "answer": 75500,
+            "given": false
+          },
+          {
+            "id": "hosting",
+            "label": "Hosting expenses",
+            "answer": 9000,
+            "given": false
+          },
+          {
+            "id": "operating_result",
+            "label": "Operating result",
+            "answer": 25500,
+            "given": false
+          },
+          {
+            "id": "interest_expense",
+            "label": "Interest expense",
+            "answer": 2000,
+            "given": false
+          },
+          {
+            "id": "profit_before_tax",
+            "label": "Profit before tax",
+            "answer": 23900,
+            "given": false
+          },
+          {
+            "id": "trade_receivables",
+            "label": "Trade receivables",
+            "answer": 14500,
+            "given": false
+          },
+          {
+            "id": "bank_account",
+            "label": "Bank account",
+            "answer": 11200,
+            "given": false
+          },
+          {
+            "id": "profit_for_year",
+            "label": "Profit for the year (= profit before tax)",
+            "answer": 23900,
+            "given": false
+          },
+          {
+            "id": "trade_payables",
+            "label": "Trade payables",
+            "answer": 1800,
+            "given": false
+          }
+        ]
+      },
+      "note": "Some row labels were partly cut off in the video (hosting / marketing). Numbers and structure are certain; label wording may differ slightly.",
+      "theoryLink": "/docs/balance-sheet-events"
+    },
+    {
+      "id": "mock-q07",
+      "topic": "year-end-tax",
+      "type": "table",
+      "points": 1,
+      "prompt": "ByteWise is closing its financial year. Below are the income statement and the balance sheet before the adjustments, and the data that have not yet been recorded. Process the adjustments, then calculate the corporate income tax (25%, payable next year). Complete the table.\n\n**Income statement before the adjustments**\n\n| | EUR |\n|---|---|\n| Consultancy revenue | 90,000 |\n| Hosting expenses | 10,000 |\n| Personnel expenses | 45,000 |\n| Electricity expenses | 3,000 |\n| Depreciation expense | 4,000 |\n| **Operating result** | 28,000 |\n| Financial income | 500 |\n| Interest expense | 2,500 |\n| **Profit before tax** | 26,000 |\n\n**Balance sheet before the adjustments**\n\n| ASSETS | EUR | LIABILITIES + EQUITY | EUR |\n|---|---|---|---|\n| Computer equipment | 22,000 | Founders' contributions | 15,000 |\n| Trade receivables | 12,000 | Profit for the year | 26,000 |\n| Bank account | 15,000 | Bank loan | 5,000 |\n| | | Trade payables | 3,000 |\n| **Total assets** | 49,000 | **Total liabilities + equity** | 49,000 |\n\n**Not yet recorded**\n1. Additional depreciation on computer equipment for this year: 2,000\n2. Electricity invoice for December, payable in January: 800\n3. Disallowed expenses: 1,000\n4. Non-taxable components: 400",
+      "explanation": "Depreciation 4,000+2,000=6,000. Electricity 3,000+800=3,800. Operating result 28,000-2,000-800=25,200. Result before tax 25,200+500-2,500=23,200. Taxable profit = 23,200 + 1,000 disallowed - 400 non-taxable = 23,800. Tax = 25% x 23,800 = 5,950. Computer equipment 22,000-2,000=20,000. Bank unchanged (15,000). Trade payables 3,000+800=3,800.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "medium",
+      "items": {
+        "fields": [
+          {
+            "id": "depreciation",
+            "label": "Depreciation expense",
+            "answer": 6000,
+            "given": false
+          },
+          {
+            "id": "operating_result",
+            "label": "Operating result",
+            "answer": 25200,
+            "given": false
+          },
+          {
+            "id": "result_before_tax",
+            "label": "Result before tax",
+            "answer": 23200,
+            "given": false
+          },
+          {
+            "id": "taxable_profit",
+            "label": "Taxable profit",
+            "answer": 23800,
+            "given": false
+          },
+          {
+            "id": "corporate_tax",
+            "label": "Corporate income tax",
+            "answer": 5950,
+            "given": false
+          },
+          {
+            "id": "computer_equipment",
+            "label": "Computer equipment",
+            "answer": 20000,
+            "given": false
+          },
+          {
+            "id": "bank_account",
+            "label": "Bank account",
+            "answer": 15000,
+            "given": false
+          },
+          {
+            "id": "trade_payables",
+            "label": "Trade payables",
+            "answer": 3800,
+            "given": false
+          }
+        ]
+      },
+      "note": "Solution computed by us (no official solution seen). Row label for taxable profit was partly cut off in the video.",
+      "theoryLink": "/docs/year-end-adjustments-and-tax"
+    },
+    {
+      "id": "mock-q08",
+      "topic": "capex-opex-depreciation",
+      "type": "single",
+      "points": 1,
+      "prompt": "On 31 December, TechNova NV makes the following purchases:\n1. 3D printer EUR 50,000, useful life 5 years, invoice received but not yet paid.\n2. Cartridge kits EUR 2,000, fully used within 2 months, paid on receipt.\n3. Software licence EUR 9,600 for 12 months, paid in full on purchase.\n\nWhat is the correct treatment of these transactions on 31/12 with regard to: ...",
+      "explanation": "The printer is CAPEX (asset + liability, depreciated over 5 years = EUR 10,000/year). The cartridges are OPEX (expense). A 12-month licence paid in advance is a prepaid expense / deferred charge: only the part used is an expense, the rest stays an asset. Option 4 is the only one that handles depreciation and the deferred charge.",
+      "source": "mock-exam",
+      "verified": false,
+      "confidence": "low",
+      "options": [
+        "3D printer: CAPEX, assets up 50,000, liabilities up 50,000, no impact on the result. Cartridges: OPEX, bank down 2,000, result down 2,000. Software: OPEX, bank down 9,600, result down 9,600",
+        "3D printer: OPEX, result down 50,000, liabilities up 50,000. Cartridges: OPEX, bank down 2,000, result down 2,000. Software: OPEX, bank down 9,600, result up 9,600",
+        "3D printer: CAPEX, assets up 50,000, liabilities up 50,000, result up 50,000. Cartridges: OPEX, bank down 2,000, result up 2,000. Software: OPEX, bank down 9,600, result up 9,600",
+        "3D printer: CAPEX, assets up 50,000, liabilities up 50,000, result up 10,000 depreciation. Cartridges: OPEX, bank down 2,000, result up 2,000. Software: OPEX, bank down 9,600, result up 2,400, deferred charges up 7,200"
+      ],
+      "correct": [
+        3
+      ],
+      "note": "AMBIGUOUS. Options use arrows inconsistently (in option 4 'result up' appears to mean 'expense up'). Option 4 is the only one with depreciation and a deferred charge, so it is probably intended, but its numbers (2,400 / 7,200) imply the licence started 3 months before year-end, which the question does not state. Option 1 expenses the whole licence. Ask the teacher.",
+      "theoryLink": "/docs/capex-opex"
+    },
+    {
+      "id": "mock-q09",
+      "topic": "analysis",
+      "type": "single",
+      "points": 1,
+      "prompt": "In the social balance sheet of its annual accounts, TechNova NV reports the number of employees expressed in FTEs. In December 2025: Alice works full-time; Bob works 4/5 of full-time; Carla works 1/2 of full-time; David works 1/5 of full-time. What is the total number of FTEs of the company on 31 December 2025?",
+      "explanation": "FTE = sum of the fractions: 1 + 0.8 + 0.5 + 0.2 = 2.5.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "2.5 FTE",
+        "3.2 FTE",
+        "3.0 FTE",
+        "2.7 FTE"
+      ],
+      "correct": [
+        0
+      ],
+      "theoryLink": "/docs/fte"
+    },
+    {
+      "id": "mock-q10",
+      "topic": "analysis",
+      "type": "single",
+      "points": 1,
+      "prompt": "Marketing expenses: EUR 80,000 to EUR 120,000 (+50%). Revenue: EUR 500,000 to EUR 510,000 (+2%). Which conclusion is most correct?",
+      "explanation": "Costs grow +50% while revenue grows only +2%, so efficiency falls in relative terms. The data show no causal link and no profit statement, but the growth rates are enough to judge relative efficiency.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "Marketing expenses rise much faster than revenue, so efficiency falls in relative terms.",
+        "The rising marketing expenses probably point to extra growth efforts that are not yet fully paying off.",
+        "The information only shows changes, but is not enough to draw conclusions about efficiency.",
+        "The revenue growth shows a clearly positive development thanks to the marketing investments."
+      ],
+      "correct": [
+        0
+      ],
+      "theoryLink": "/docs/horizontal-analysis"
+    },
+    {
+      "id": "mock-q11",
+      "topic": "analysis",
+      "type": "single",
+      "points": 1,
+      "prompt": "Inventories rise +18%. Trade receivables fall -12%. Which interpretation is correct?",
+      "explanation": "Receivables falling means customers pay faster (or less is sold on credit); inventories rising means stock is building up.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "Inventories fall but customers pay more slowly",
+        "Customers pay faster; inventory build-up",
+        "Both changes point to liquidity problems",
+        "Horizontal analysis cannot show this"
+      ],
+      "correct": [
+        1
+      ],
+      "theoryLink": "/docs/horizontal-analysis"
+    },
+    {
+      "id": "mock-q12",
+      "topic": "accruals",
+      "type": "single",
+      "points": 1,
+      "prompt": "On 31 December 2025, a company receives an invoice of EUR 4,800 for software maintenance. The invoice is only paid in January 2026. In addition, in 2025 EUR 10,000 of depreciation is recorded on a machine. Which combination shows the correct impact on the annual accounts for 2025?",
+      "explanation": "Accrual principle: the maintenance is a 2025 expense (4,800) with a trade payable. Depreciation (10,000) is also an expense and the asset's carrying amount falls by 10,000. Total expenses +14,800; payables +4,800; assets -10,000.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "medium",
+      "options": [
+        "Expenses rise 14,800; trade payables rise 4,800; assets fall 10,000",
+        "Expenses rise 10,000; result falls 4,800; liabilities rise 14,800",
+        "Result rises 14,800; liabilities fall 4,800",
+        "Expenses rise 14,800; liabilities rise 4,800"
+      ],
+      "correct": [
+        0
+      ],
+      "note": "Option 4 is also true but less complete (omits that assets fall by 10,000). Teacher expects the most complete combination.",
+      "theoryLink": "/docs/accrual-principle"
+    },
+    {
+      "id": "mock-q13",
+      "topic": "ebitda",
+      "type": "single",
+      "points": 1,
+      "prompt": "EBITDA mainly excludes...",
+      "explanation": "EBITDA = EBIT + depreciation and amortisation. The feature that distinguishes EBITDA from EBIT is that it excludes depreciation and impairment. (It is also before interest and tax, and it is not a cash flow.)",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "medium",
+      "options": [
+        "Cash flows",
+        "Financial results and taxes",
+        "Depreciation and impairment losses",
+        "Trade payables"
+      ],
+      "correct": [
+        2
+      ],
+      "note": "Option 2 is also partly true (EBITDA is before interest and tax) but 'mainly' points to depreciation/impairment. Student picked option 3; no official solution seen.",
+      "theoryLink": "/docs/ebitda"
+    },
+    {
+      "id": "mock-q14",
+      "topic": "capex-opex-depreciation",
+      "type": "single",
+      "points": 1,
+      "prompt": "On 1 January 2025, BrightPrint NV buys an industrial printer for EUR 12,000. The expected useful life is 4 years. BrightPrint uses straight-line depreciation. What is the annual depreciation and what changes each year in the annual accounts?",
+      "explanation": "12,000 / 4 = 3,000 per year, recorded as an expense in the income statement. The carrying amount falls 12,000 > 9,000 > 6,000 > 3,000 > 0. Depreciation is not revenue and does not generate a return.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "Annual depreciation is EUR 3,000, recorded as an expense in the income statement; the carrying amount decreases by EUR 3,000 each year (12,000 > 9,000 > 6,000 > 3,000 > 0)",
+        "Annual depreciation is EUR 2,000, recorded as an expense in the income statement; the carrying amount decreases (12,000 > 10,000 > 8,000 > 6,000 > 4,000)",
+        "Annual depreciation generates a return of EUR 3,000 as revenue each year; the carrying amount decreases each year (12,000 > 9,000 > 6,000 > 3,000)",
+        "Annual depreciation is a cash payment of EUR 3,000 to the supplier each year; the carrying amount stays EUR 12,000"
+      ],
+      "correct": [
+        0
+      ],
+      "note": "Only three options were visible in the video; the 4th option is an invented distractor. Replace it if the teacher's version is known.",
+      "theoryLink": "/docs/depreciation"
+    },
+    {
+      "id": "mock-q15",
+      "topic": "accruals",
+      "type": "truefalse",
+      "points": 1,
+      "prompt": "A company that invoices a customer in December but is only paid in February may only record the revenue when the money is received.",
+      "explanation": "False. Under the accrual principle revenue is recorded when it is earned (invoiced), not when cash arrives; in December a trade receivable is recorded.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        1
+      ],
+      "theoryLink": "/docs/accrual-principle"
+    },
+    {
+      "id": "mock-q16",
+      "topic": "analysis",
+      "type": "numeric",
+      "points": 1,
+      "prompt": "Perform a horizontal analysis on Tesla. Give the time index (rounded to a whole number).\n\n**Tesla Inc. - Consolidated Statements of Operations (USD millions)**\n\n| Fiscal year ending 31 December | 2018 | 2019 | 2020 | 2021 |\n|---|---|---|---|---|\n| Total revenue | 21,461 | 24,578 | 31,536 | 53,823 |\n| Cost of revenue | 18,873 | 20,509 | 24,906 | 40,217 |\n| Gross profit | 2,588 | 4,069 | 6,630 | 13,606 |\n| Operating expenses | 4,994 | 4,636 | 4,679 | 7,083 |\n| Operating income (loss) | -2,406 | -567 | 1,951 | 6,523 |\n| Total other income (expense) | -520 | -604 | -663 | -315 |\n| Income (loss) before taxes | -2,926 | -1,171 | 1,288 | 6,208 |\n| Provision for income taxes | 58 | 110 | 292 | 699 |\n| Net income (loss) | -2,984 | -1,281 | 996 | 5,509 |\n| Net income (loss) per share (USD) | -16.88 | -7.30 | 0.99 | 5.50 |",
+      "explanation": "Time index = new / base x 100. Revenue 2019>2020: 31,536/24,578. Operating expenses 2020>2021: 7,083/4,679. Gross profit 2018>2019: 4,069/2,588. Net income per share 2020>2021: 5.50/0.99.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "items": {
+        "fields": [
+          {
+            "id": "rev",
+            "label": "Time index of the revenue 2019-2020 (base year 2019)",
+            "answer": 128,
+            "decimals": 0
+          },
+          {
+            "id": "opex",
+            "label": "Time index of the operating expenses 2020-2021 (base year 2020)",
+            "answer": 151,
+            "decimals": 0
+          },
+          {
+            "id": "gp",
+            "label": "Time index of the gross profit 2018-2019 (base year 2018)",
+            "answer": 157,
+            "decimals": 0
+          },
+          {
+            "id": "eps",
+            "label": "Time index of the net income (loss) per share 2020-2021 (base year 2020)",
+            "answer": 556,
+            "decimals": 0
+          }
+        ]
+      },
+      "theoryLink": "/docs/horizontal-analysis"
+    },
+    {
+      "id": "mock-q17",
+      "topic": "analysis",
+      "type": "table",
+      "points": 1,
+      "prompt": "Horizontal - vertical analysis. Overview of ByteWise Consulting. Calculate the missing values and fill them in. Use ',' to separate thousands and '.' for decimals. Be accurate to 1 decimal place.\n\n| Item | 2022 | 2023 | 2024 | Change 22>23 (EUR) | Change 22>24 (EUR) | Index 2023 (2022=100) | Index 2024 (2022=100) |\n|---|---|---|---|---|---|---|---|\n| Revenue | 80,000 | 90,000 | 105,000 | ? | +25,000 | ? | 131.3 |\n| Personnel expenses | 50,000 | 60,000 | 72,000 | +10,000 | +22,000 | 120.0 | 144.0 |\n| IT infrastructure | 5,000 | 6,000 | 5,000 | +1,000 | ? | 120.0 | ? |\n| Net profit | 8,000 | 10,000 | 12,000 | +2,000 | +4,000 | ? | ? |",
+      "explanation": "Change = new - old. Index = new / 2022 x 100. Revenue: 90,000-80,000=+10,000; 90,000/80,000=112.5. IT: 5,000-5,000=0; 5,000/5,000=100.0. Net profit: 10,000/8,000=125.0; 12,000/8,000=150.0.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "items": {
+        "fields": [
+          {
+            "id": "rev_change_23",
+            "label": "Revenue: change 22>23 (EUR)",
+            "answer": 10000,
+            "decimals": 0
+          },
+          {
+            "id": "rev_index_23",
+            "label": "Revenue: index 2023",
+            "answer": 112.5,
+            "decimals": 1
+          },
+          {
+            "id": "it_change_24",
+            "label": "IT infrastructure: change 22>24 (EUR)",
+            "answer": 0,
+            "decimals": 0
+          },
+          {
+            "id": "it_index_24",
+            "label": "IT infrastructure: index 2024",
+            "answer": 100.0,
+            "decimals": 1
+          },
+          {
+            "id": "np_index_23",
+            "label": "Net profit: index 2023",
+            "answer": 125.0,
+            "decimals": 1
+          },
+          {
+            "id": "np_index_24",
+            "label": "Net profit: index 2024",
+            "answer": 150.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "theoryLink": "/docs/horizontal-vertical-analysis"
+    },
+    {
+      "id": "mock-q18",
+      "topic": "ratios",
+      "type": "fill",
+      "points": 1,
+      "prompt": "Given: part of the balance sheet of a fictitious company, Delta.\n\n| Item | Amount |\n|---|---|\n| Cash | 850 |\n| Trade receivables | 1,400 |\n| Inventories | 1,800 |\n| **Total current assets** | 4,050 |\n\n| Item | Amount |\n|---|---|\n| Trade payables | 1,050 |\n| Short-term debts | 600 |\n| Other current liabilities | 450 |\n| **Total current liabilities** | 2,100 |\n\nCalculate the following (2 decimals): Current ratio; Quick ratio. Then fill in the missing words: 'These two ratios are ___ ratios. Values of ___ mean that the company is able to repay its ___ using its current assets.'",
+      "explanation": "Current ratio = 4,050/2,100 = 1.93. Quick ratio = (4,050-1,800)/2,100 = 1.07. They are liquidity ratios; values above 1 mean the company can repay its short-term debts with current assets.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "medium",
+      "items": {
+        "fields": [
+          {
+            "id": "current_ratio",
+            "label": "Current ratio",
+            "answer": 1.93,
+            "decimals": 2
+          },
+          {
+            "id": "quick_ratio",
+            "label": "Quick ratio",
+            "answer": 1.07,
+            "decimals": 2
+          }
+        ],
+        "blanks": [
+          {
+            "id": "b1",
+            "accepted": [
+              "liquidity",
+              "liquidity ratios"
+            ]
+          },
+          {
+            "id": "b2",
+            "accepted": [
+              "above 1",
+              "more than 1",
+              "greater than 1",
+              "> 1",
+              "at least 1",
+              "1 or higher"
+            ],
+            "note": "exact wording on the real exam unknown"
+          },
+          {
+            "id": "b3",
+            "accepted": [
+              "short-term debts",
+              "short term debts",
+              "short-term liabilities",
+              "current liabilities",
+              "short-term debt"
+            ]
+          }
+        ]
+      },
+      "note": "Exact accepted words for the blanks were not visible on the real exam; accept reasonable synonyms.",
+      "theoryLink": "/docs/liquidity-ratios"
+    },
+    {
+      "id": "mock-q19",
+      "topic": "ratios",
+      "type": "single",
+      "points": 1,
+      "prompt": "Calculate ROE.\n\n**Income statement:** cost of merchandise 70,000; other expenses 10,000; EBIT 20,000; tax 4,000; interest expense 5,000; profit 11,000.\n\n**Balance sheet:** cash 3,000; trade receivables 3,000; inventories 9,000; total current assets 15,000; total non-current assets 175,000; total assets 190,000; current liabilities 5,000; non-current liabilities 95,000; total liabilities 100,000; equity 90,000.",
+      "explanation": "ROE = profit / equity = 11,000 / 90,000 = 0.12 (12%).",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "0.50",
+        "0.12",
+        "0.80",
+        "1.00"
+      ],
+      "correct": [
+        1
+      ],
+      "note": "Top of the income statement (revenue line) was not fully visible; revenue would be 100,000 (70,000+10,000+20,000).",
+      "theoryLink": "/docs/roe"
+    },
+    {
+      "id": "mock-q20",
+      "topic": "scrum",
+      "type": "multi",
+      "points": 1,
+      "prompt": "A hospital wants an app for making appointments. The doctors only know what they need when they see a first version. Patients must be able to use part of the app as soon as possible. Which two reasons show that Scrum is a good choice here?",
+      "explanation": "Scrum fits changing requirements: after each sprint the stakeholders review the increment and the product backlog can change, and every sprint delivers a working part that patients can use. Scrum does have a product backlog, scope is not fixed, and the sprint backlog is not changed freely during a sprint.",
+      "source": "mock-exam",
+      "verified": true,
+      "confidence": "high",
+      "options": [
+        "Scrum does not need a product backlog. The team can therefore start building right away.",
+        "After each sprint, the stakeholders review the increment. The product backlog can then change.",
+        "The Product Owner can change the sprint backlog during a sprint.",
+        "The full scope is fixed at the start. Changes therefore do not affect the budget.",
+        "After each sprint, there is a working part that patients can already use."
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "theoryLink": "/docs/scrum"
+    }
+  ]
+}
